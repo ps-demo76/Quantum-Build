@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pascalogix Structura · The Enigma Protocol | Quantum Civilizational Anchor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0c12, #030507);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+      color: #eef5ff;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    .quantum-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      backdrop-filter: blur(2px);
+    }
+
+    .canon-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.25);
+      padding-bottom: 1.8rem;
+    }
+
+    .canon-header h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF, #8ec8ff, #2dd4bf);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px rgba(0,255,255,0.2);
+    }
+
+    .subhead {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #7aa9ff;
+      margin-top: 0.75rem;
+      font-weight: 400;
+    }
+
+    .byline {
+      margin-top: 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #9bb4d4;
+      border-top: 1px dashed #2a3a55;
+      display: inline-block;
+      padding-top: 0.8rem;
+    }
+
+    .world-clock-panel {
+      background: rgba(8, 18, 28, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(64, 224, 208, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+    }
+
+    .clock-title {
+      font-weight: 500;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+      background: #0f212e;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      color: #a0f0ff;
+    }
+
+    .clock-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .clock-card {
+      background: #07121c;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      text-align: center;
+      min-width: 110px;
+      border-left: 3px solid #2dd4bf;
+    }
+
+    .clock-city {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: #7fc9ff;
+    }
+
+    .clock-time {
+      font-size: 1.45rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1px;
+      margin-top: 0.2rem;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .nav-btn {
+      background: rgba(20, 40, 55, 0.85);
+      border: 1px solid #3c6e8f;
+      color: #e2f0ff;
+      padding: 0.6rem 1.6rem;
+      font-weight: 500;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-btn:hover {
+      background: #2c5a7a;
+      border-color: #8ed4ff;
+      color: white;
+      transform: scale(0.97);
+      box-shadow: 0 0 8px cyan;
+    }
+
+    .accordion-item {
+      background: rgba(5, 15, 24, 0.7);
+      backdrop-filter: blur(8px);
+      margin-bottom: 1rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(70, 130, 200, 0.3);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .accordion-header {
+      background: linear-gradient(95deg, #0f1b24, #08121c);
+      padding: 1.2rem 1.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: background 0.2s;
+      border-left: 5px solid transparent;
+    }
+
+    .accordion-header:hover {
+      background: #0f2838;
+      border-left-color: #2dd4bf;
+    }
+
+    .accordion-header span:first-child {
+      letter-spacing: -0.2px;
+    }
+
+    .toggle-icon {
+      font-size: 1.6rem;
+      font-weight: 300;
+      transition: transform 0.2s;
+      color: #5aa9dd;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+      background: rgba(0, 0, 0, 0.35);
+      border-top: 0px solid transparent;
+    }
+
+    .accordion-content-inner {
+      padding: 1.6rem 2rem;
+      font-size: 1rem;
+      color: #cfecff;
+      line-height: 1.6;
+    }
+
+    .accordion-content-inner p {
+      margin-bottom: 1rem;
+    }
+
+    .accordion-content-inner strong {
+      color: #5ed4ff;
+    }
+
+    hr {
+      border-color: #2a4c6e;
+      margin: 0.8rem 0;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #4e708a;
+      border-top: 1px solid #1a2f3f;
+      padding-top: 1.8rem;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1rem;
+      }
+      .accordion-header {
+        padding: 1rem;
+        font-size: 1rem;
+      }
+      .accordion-content-inner {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="quantum-container">
+  <div class="canon-header">
+    <h1>⚛️ QUANTUM TECHNOLOGY:<br>THE ENIGMA PROTOCOL</h1>
+    <div class="subhead">THE SILENT SUBSTRATE • CIVILIZATIONAL ANCHORING • THE ARCHITECT'S GATED EXPENSE</div>
+    <div class="byline">By: Maynard Rafael Pascasio (The Architect) <br> For: Pascalogix Structura — Civilizational Canon, Page Zero Edition</div>
+  </div>
+
+  <div class="world-clock-panel">
+    <div class="clock-title">⏣ QUANTUM SYNCHRONIZATION · ANCHORED TIME</div>
+    <div class="clock-grid" id="worldClockGrid"></div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn" id="expandAllBtn">🔓 EXPAND ALL</button>
+    <button class="nav-btn" id="collapseAllBtn">🔒 COLLAPSE ALL</button>
+    <button class="nav-btn" id="prevSectionBtn">◀ PREVIOUS SECTION</button>
+    <button class="nav-btn" id="nextSectionBtn">NEXT SECTION ▶</button>
+  </div>
+
+  <div id="accordionRoot">
+    <!-- ABSTRACT -->
+    <div class="accordion-item" data-section-index="0">
+      <div class="accordion-header">
+        <span>📡 ABSTRACT · The Quantum Threshold</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Quantum technology is no longer a distant theoretical horizon. It is an approaching environmental condition that will fundamentally transform the stability, governance, and integrity of human institutions.</p>
+          <p>Binary thinking — the foundation of classical infrastructure — collapses under quantum volatility. Truth becomes probabilistic. Digital records become vulnerable. Institutions without structural integrity dissolve.</p>
+          <p><strong>Pascalogix Structura</strong>, as designed by Maynard Rafael Pascasio, is not an enterprise solution. It is a civilizational substrate engineered to anchor truth, harden governance, unify multi-sector intelligence, protect physical assets, and stabilize nations through the Quantum Divide.</p>
+          <p>This article lays out the full technical–philosophical architecture of the <strong>Enigma Protocol</strong> — the hidden structural layer that governs how Structura interacts with the quantum horizon.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- I. THE ARCHITECTURE OF THE ENIGMA -->
+    <div class="accordion-item" data-section-index="1">
+      <div class="accordion-header">
+        <span>I. THE ARCHITECTURE OF THE ENIGMA · Why Quantum is Not a Tool, but an Inescapable Environment</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Quantum computing is not a "faster processor." It is a computational paradigm that invalidates: fixed data states, deterministic logic, classical encryption, linear truth models, and binary institutional systems.</p>
+          <p>Quantum computation creates a world where: a value may be true and false simultaneously, a record may exist and not exist at the same time, a transaction may be valid in one state but invalid in another, and any digital artifact can be altered without trace.</p>
+          <p>In this future: most institutions will collapse. Traditional enterprises rely on: digital-only evidence, easily manipulable logs, inconsistent governance, undocumented processes, personality-driven leadership, and weak internal control environments. Quantum volatility will tear these institutions apart.</p>
+          <p>Only systems with a structural anchor will survive. <strong>Pascalogix Structura</strong> functions as: a civilizational anchor (the rigid spine), a truth engine (evidence-first validation), a dignity engine (human-centric governance), and a quantum buffer (analog + physical anchorings). This architectural philosophy is referred to as the <strong>Enigma</strong> because its full form remains intentionally obscured until the threshold of the Quantum Divide.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- II. THE COLLAPSING GAP: DECREASING THE VOID -->
+    <div class="accordion-item" data-section-index="2">
+      <div class="accordion-header">
+        <span>II. THE COLLAPSING GAP · The Void as Entropy, Leakage, and Shadow Collapse</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>The Void refers to all entropy zones inside a system: untilled discrepancies, shadow debts, undocumented site operations, fuel leakage, manpower inconsistencies, procurement irregularities, missing receipts, untraceable cash, broken institutional memory.</p>
+          <p>Binary institutions allow the Void to grow quietly. Quantum institutions will expose it instantly. Pascalogix Structura does not "prepare" for the quantum era. It intervenes to eliminate the Void.</p>
+          <p>This is achieved by: evidence-gated processes, non-negotiable truth anchors, rotational video protocols, GPS-locked chain-of-custody, physical-digital verification loops, human dignity reconstruction, audit-chain stratification, command-spine stabilization.</p>
+          <p>When the Void collapses, an institution becomes non-corruptible at a structural level. This is the anchor required for the quantum age.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IV. THE TERMINUS OF THE ENIGMA -->
+    <div class="accordion-item" data-section-index="3">
+      <div class="accordion-header">
+        <span>IV. THE TERMINUS OF THE ENIGMA · Where the Technology "Takes" an Institution</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>For binary-era organizations, technology leads to chaos: data incompleteness, quantum distortions, untraceable financials, institutional erasure, synthetic manipulation, governance collapse.</p>
+          <p>For Structura-aligned systems, technology becomes a guardrail:</p>
+          <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+            <li><strong>Multi-Node Verification</strong> — Every financial or operational action exists as five independent mirrors: physical, analog, digital, recorded, geospatial.</li>
+            <li><strong>Systemic Absolute</strong> — A state where corruption is physically impossible, leakage is structurally prevented, incompetence is naturally filtered out.</li>
+            <li><strong>Non-Probabilistic Truth</strong> — Even quantum-volatility cannot alter: video with 180° sweep, geolocked time coordinates, redundant analog logs, human physical oversight nodes. Truth becomes anchored in reality, not in data.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- V. THE SYNERGY OF THE VOID -->
+    <div class="accordion-item" data-section-index="4">
+      <div class="accordion-header">
+        <span>V. THE SYNERGY OF THE VOID · How Structura Interfaces with Quantum Reality</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Structura is quantum-compatible because it is non-linear. It has three layers:</p>
+          <ol style="margin-left:1.5rem; margin-bottom:1rem;">
+            <li><strong>Non-Linear Governance Spine</strong> — Leadership doctrine capable of: simultaneous risk mapping, superposition-level analysis, multi-domain control, non-binary decision structures.</li>
+            <li><strong>The Truth Engine</strong> — Analog anchors that cannot be digitally overwritten.</li>
+            <li><strong>Economic Stewardship as Quantum Defense</strong> — Quantum attacks cannot hack: fuel, food, manpower, physical supply chains. Structura weaponizes physical reality.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- VII. ARCHITECTURAL DEFIANCE AGAINST GLOBAL EXCLUSION + Reversal of Power -->
+    <div class="accordion-item" data-section-index="5">
+      <div class="accordion-header">
+        <span>VII. ARCHITECTURAL DEFIANCE · The Quantum Divide and the Rise of Exclusion Cities</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Advanced nations are building: private quantum-walled cities, autonomous smart enclaves, closed supply loops, technocratic states, quantum governance corridors. These are built to exclude the developing world.</p>
+          <p><strong>Structura responds with:</strong></p>
+          <ul style="margin-left:1.5rem;">
+            <li><strong>Sanity Through Systemic Absolute</strong> — Internal coherence protects nations from external exclusion.</li>
+            <li><strong>Independent Substrate</strong> — Physical economic stewardship becomes unhashable sovereignty.</li>
+            <li><strong>Reversal of Power</strong> — If they exclude countries, Structura makes their closed systems depend on our physical substrate, reversing global leverage.</li>
+            <li><strong>The Civilizational Reclamation Cycle</strong> — Developing nations become the architects, not the excluded.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIII. CONCLUSION: THE GREAT REVEAL -->
+    <div class="accordion-item" data-section-index="6">
+      <div class="accordion-header">
+        <span>VIII. CONCLUSION · THE GREAT REVEAL</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>There is no publicity. There is no early announcement. There is no pitch. The Reveal happens only when: nodes are active, coalitions formed, evidence-gates accepted, continental talent matured, and the Canon stabilizes.</p>
+          <p>Only then will the world realize that while they debated: quantum ethics, qubit noise, synthetic intelligence, and algorithmic sovereignty — a new civilizational substrate was quietly built beneath them.</p>
+          <p><strong>The Enigma does not announce itself. The Enigma becomes inevitable.</strong></p>
+          <hr>
+          <p style="font-size:0.85rem; opacity:0.8;">Pascalogix Structura — Civilizational Canon, Page Zero Edition. Quantum Anchor · Non-negotiable truth fabric.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    © Pascalogix Structura — The Enigma Protocol · Silent Substrate · Civilizational Anchoring
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // Accordion functionality
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    function initAccordion() {
+      accordionItems.forEach(item => {
+        const content = item.querySelector('.accordion-content');
+        const icon = item.querySelector('.toggle-icon');
+        if (content) {
+          content.style.maxHeight = null;
+          if (icon) icon.innerText = '+';
+          item.classList.remove('active');
+        }
+      });
+    }
+    
+    function toggleAccordionItem(item) {
+      const content = item.querySelector('.accordion-content');
+      const icon = item.querySelector('.toggle-icon');
+      if (!content) return;
+      
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+      if (isOpen) {
+        content.style.maxHeight = null;
+        if (icon) icon.innerText = '+';
+        item.classList.remove('active');
+      } else {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        if (icon) icon.innerText = '−';
+        item.classList.add('active');
+      }
+    }
+    
+    function expandAllSections() {
+      accordionItems.forEach(item => {
+        const content = item.querySelector('.accordion-content');
+        const icon = item.querySelector('.toggle-icon');
+        if (content && (!content.style.maxHeight || content.style.maxHeight === '0px')) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          if (icon) icon.innerText = '−';
+          item.classList.add('active');
+        }
+      });
+    }
+    
+    function collapseAllSections() {
+      accordionItems.forEach(item => {
+        const content = item.querySelector('.accordion-content');
+        const icon = item.querySelector('.toggle-icon');
+        if (content && content.style.maxHeight && content.style.maxHeight !== '0px') {
+          content.style.maxHeight = null;
+          if (icon) icon.innerText = '+';
+          item.classList.remove('active');
+        }
+      });
+    }
+    
+    accordionItems.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      if (header) {
+        header.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleAccordionItem(item);
+        });
+      }
+    });
+    
+    const expandBtn = document.getElementById('expandAllBtn');
+    const collapseBtn = document.getElementById('collapseAllBtn');
+    if (expandBtn) expandBtn.addEventListener('click', expandAllSections);
+    if (collapseBtn) collapseBtn.addEventListener('click', collapseAllSections);
+    
+    // Page navigation handlers for buttons
+    let currentActiveIndex = 0;
+    function focusAndOpenSection(index) {
+      if (index < 0) index = 0;
+      if (index >= accordionItems.length) index = accordionItems.length - 1;
+      const targetItem = accordionItems[index];
+      if (!targetItem) return;
+      const content = targetItem.querySelector('.accordion-content');
+      const icon = targetItem.querySelector('.toggle-icon');
+      if (content && (!content.style.maxHeight || content.style.maxHeight === '0px')) {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        if (icon) icon.innerText = '−';
+        targetItem.classList.add('active');
+      }
+      const headerEl = targetItem.querySelector('.accordion-header');
+      if (headerEl) {
+        headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      currentActiveIndex = index;
+    }
+    
+    function prevSection() {
+      let newIdx = currentActiveIndex - 1;
+      if (newIdx < 0) newIdx = 0;
+      focusAndOpenSection(newIdx);
+    }
+    
+    function nextSection() {
+      let newIdx = currentActiveIndex + 1;
+      if (newIdx >= accordionItems.length) newIdx = accordionItems.length - 1;
+      focusAndOpenSection(newIdx);
+    }
+    
+    const prevBtn = document.getElementById('prevSectionBtn');
+    const nextBtn = document.getElementById('nextSectionBtn');
+    if (prevBtn) prevBtn.addEventListener('click', prevSection);
+    if (nextBtn) nextBtn.addEventListener('click', nextSection);
+    
+    currentActiveIndex = 0;
+    
+    // World clock display logic using Intl.DateTimeFormat API
+    const timeZones = [
+      { name: 'UTC', tz: 'UTC' },
+      { name: 'London', tz: 'Europe/London' },
+      { name: 'New York', tz: 'America/New_York' },
+      { name: 'Tokyo', tz: 'Asia/Tokyo' },
+      { name: 'Quantum Node (GMT+8)', tz: 'Asia/Manila' }
+    ];
+    
+    function updateWorldClocks() {
+      const container = document.getElementById('worldClockGrid');
+      if (!container) return;
+      const now = new Date();
+      let html = '';
+      for (const zone of timeZones) {
+        let timeString = '';
+        try {
+          const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: zone.tz,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          timeString = formatter.format(now);
+        } catch(e) {
+          if (zone.tz === 'UTC') {
+            timeString = now.toISOString().substring(11, 19);
+          } else {
+            timeString = '--:--:--';
+          }
+        }
+        html += `
+          <div class="clock-card">
+            <div class="clock-city">${zone.name}</div>
+            <div class="clock-time">${timeString}</div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+    
+    updateWorldClocks();
+    setInterval(updateWorldClocks, 1000);
+    
+    window.addEventListener('resize', () => {
+      accordionItems.forEach(item => {
+        const content = item.querySelector('.accordion-content');
+        if (content && content.style.maxHeight && content.style.maxHeight !== '0px') {
+          content.style.maxHeight = null;
+          void content.offsetHeight;
+          content.style.maxHeight = content.scrollHeight + 'px';
+        }
+      });
+    });
+    
+    initAccordion();
+  })();
+</script>
+</body>
+</html>
